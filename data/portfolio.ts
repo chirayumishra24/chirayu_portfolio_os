@@ -241,3 +241,114 @@ CONTACT:
 - Email: ${profile.email}
 - GitHub: ${profile.githubUrl}
 `;
+
+/* ─── Resume Builder Types ─── */
+
+export interface ResumeSkill {
+  text: string;
+  highlighted: boolean;
+}
+
+export interface ResumeExperience {
+  role: string;
+  company: string;
+  location: string;
+  date: string;
+  points: string[];
+}
+
+export interface ResumeEducation {
+  degree: string;
+  school: string;
+  date: string;
+  gpa: string;
+}
+
+export interface ResumeProject {
+  title: string;
+  linkText: string;
+  linkUrl: string;
+  date: string;
+  tech: string;
+  points: string[];
+}
+
+export interface ResumeInterest {
+  name: string;
+  icon: string;
+}
+
+export interface ResumeCustomItem {
+  title: string;
+  subtitle: string;
+  date: string;
+  points: string[];
+}
+
+export interface ResumeCustomSection {
+  title: string;
+  column: "left" | "right";
+  items: ResumeCustomItem[];
+}
+
+export interface ResumeBuilderData {
+  name: string;
+  jobTitle: string;
+  phone: string;
+  email: string;
+  linkedin: string;
+  linkedinUrl: string;
+  location: string;
+  template: string;
+  summary: string;
+  skills: ResumeSkill[];
+  interests: ResumeInterest[];
+  projects: ResumeProject[];
+  experience: ResumeExperience[];
+  education: ResumeEducation[];
+  customSections: ResumeCustomSection[];
+}
+
+/** Maps existing portfolio data → ResumeBuilder format (pre-filled). */
+export function getResumeBuilderDefaults(): ResumeBuilderData {
+  return {
+    name: profile.name.toUpperCase(),
+    jobTitle: profile.role,
+    phone: "",
+    email: profile.email,
+    linkedin: profile.name,
+    linkedinUrl: "",
+    location: profile.location,
+    template: "classic",
+    summary: profile.recruiterSummary,
+    skills: profile.focusTags.map((tag, i) => ({
+      text: tag,
+      highlighted: i < 3,
+    })),
+    interests: [],
+    projects: projects.map((p) => ({
+      title: p.name,
+      linkText: p.liveUrl ? "Live ↗" : p.githubUrl ? "GitHub ↗" : "",
+      linkUrl: p.liveUrl || p.githubUrl || "",
+      date: "",
+      tech: p.tech.join(", "),
+      points: [p.description, ...p.outcomes.slice(0, 2)],
+    })),
+    experience: experienceEntries.map((exp) => ({
+      role: exp.role,
+      company: exp.company,
+      location: "",
+      date: exp.duration,
+      points: exp.bullets,
+    })),
+    education: [
+      {
+        degree: profile.education,
+        school: "",
+        date: "",
+        gpa: profile.cgpa,
+      },
+    ],
+    customSections: [],
+  };
+}

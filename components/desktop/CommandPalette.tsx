@@ -113,7 +113,7 @@ export default function CommandPalette() {
     { id: "app-projects", category: "Applications", label: "Open Projects Explorer (Case Studies)", action: () => handleLaunchApp("projects") },
     { id: "app-skills", category: "Applications", label: "Open Skills Tree (Brain Graph)", action: () => handleLaunchApp("skills") },
     { id: "app-experience", category: "Applications", label: "Open Experience git-log", action: () => handleLaunchApp("experience") },
-    { id: "app-resume", category: "Applications", label: "Open Interactive CV (PDF/Print)", action: () => handleLaunchApp("resume") },
+    { id: "app-resume", category: "Applications", label: "Open Resume Builder & CV", action: () => handleLaunchApp("resume") },
     { id: "app-github", category: "Applications", label: "Open GitHub Analytics Dashboard", action: () => handleLaunchApp("github") },
     { id: "app-terminal", category: "Applications", label: "Open Developer Shell (Terminal)", action: () => handleLaunchApp("terminal") },
     { id: "app-playground", category: "Applications", label: "Open JavaScript Sandbox Playground", action: () => handleLaunchApp("playground") },

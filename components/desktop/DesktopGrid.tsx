@@ -5,7 +5,7 @@ import { AppId, useOSStore } from "../../store/osStore";
 import { useSystemSound } from "../../hooks/useSystemSound";
 import { 
   User, Folder, Brain, GitBranch, FileText, Code2, 
-  Terminal, Play, Mail, Music, Gamepad2, Settings, FolderOpen, Globe 
+  Terminal, Play, Mail, Music, Gamepad2, Settings, FolderOpen, Globe, Sparkles 
 } from "lucide-react";
 import { clsx } from "clsx";
 
@@ -19,7 +19,17 @@ export default function DesktopGrid() {
     { id: "projects", label: "Projects", icon: <Folder size={24} />, color: "from-amber-500 to-orange-600" },
     { id: "skills", label: "Skills Tree", icon: <Brain size={24} />, color: "from-pink-500 to-rose-600" },
     { id: "experience", label: "Experience", icon: <GitBranch size={24} />, color: "from-cyan-500 to-sky-600" },
-    { id: "resume", label: "Resume CV", icon: <FileText size={24} />, color: "from-purple-500 to-indigo-600" },
+    { 
+      id: "resume", 
+      label: "Resume Builder", 
+      icon: (
+        <div className="relative flex items-center justify-center">
+          <FileText size={24} />
+          <Sparkles size={11} className="absolute -top-1 -right-1 text-amber-300 drop-shadow-[0_0_6px_rgba(251,191,36,0.9)] animate-pulse" />
+        </div>
+      ), 
+      color: "from-purple-500 via-indigo-500 to-sys-accent" 
+    },
     { id: "github", label: "GitHub", icon: <Code2 size={24} />, color: "from-zinc-700 to-zinc-900" },
     { id: "playground", label: "JS Sandbox", icon: <Play size={24} />, color: "from-violet-500 to-fuchsia-600" },
     { id: "contact", label: "Contact", icon: <Mail size={24} />, color: "from-red-500 to-orange-600" },

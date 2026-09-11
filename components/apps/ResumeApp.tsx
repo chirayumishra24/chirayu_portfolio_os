@@ -5,16 +5,17 @@ import { useOSStore } from "../../store/osStore";
 import { useSystemSound } from "../../hooks/useSystemSound";
 import { 
   Download, ExternalLink, Printer, FileText, 
-  Briefcase, GraduationCap, Code2, Award, Eye, FileCode
+  Briefcase, GraduationCap, Code2, Award, Eye, FileCode, Wand2
 } from "lucide-react";
 import { resume, profile, experienceEntries, projects } from "../../data/portfolio";
 import { clsx } from "clsx";
+import ResumeBuilderApp from "./ResumeBuilderApp";
 
 export default function ResumeApp() {
   const { unlockAchievement } = useOSStore();
   const { playSound } = useSystemSound();
 
-  const [viewMode, setViewMode] = useState<"html" | "pdf">("html");
+  const [viewMode, setViewMode] = useState<"builder" | "html" | "pdf">("builder");
 
   const handlePrint = () => {
     playSound("click");
@@ -42,6 +43,16 @@ export default function ResumeApp() {
         {/* Left: View Mode Switcher */}
         <div className="flex items-center gap-2">
           <div className="flex items-center gap-1 p-0.5 rounded-lg bg-zinc-950/80 border border-sys-border">
+            <button
+              onClick={() => { playSound("click"); setViewMode("builder"); }}
+              className={clsx(
+                "flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold transition-colors",
+                viewMode === "builder" ? "bg-sys-accent text-zinc-950 font-bold" : "text-zinc-400 hover:text-zinc-200"
+              )}
+            >
+              <Wand2 size={12} />
+              <span>Resume Builder</span>
+            </button>
             <button
               onClick={() => { playSound("click"); setViewMode("html"); }}
               className={clsx(
@@ -94,11 +105,16 @@ export default function ResumeApp() {
         </div>
       </div>
 
-      {/* CV Document Container */}
-      <div className="min-h-0 flex-1 bg-zinc-900/40 p-3 sm:p-5 select-text overflow-y-auto overscroll-contain">
-        {viewMode === "html" ? (
-          /* Rich Interactive HTML Resume (Perfect on Mobile & Desktop) */
-          <div className="max-w-3xl mx-auto rounded-2xl bg-zinc-950 border border-sys-border p-5 sm:p-8 space-y-6 shadow-2xl">
+      {/* Content Container */}
+      {viewMode === "builder" ? (
+        <div className="min-h-0 flex-1 overflow-hidden">
+          <ResumeBuilderApp />
+        </div>
+      ) : (
+        <div className="min-h-0 flex-1 bg-zinc-900/40 p-3 sm:p-5 select-text overflow-y-auto overscroll-contain">
+          {viewMode === "html" ? (
+            /* Rich Interactive HTML Resume (Perfect on Mobile & Desktop) */
+            <div className="max-w-3xl mx-auto rounded-2xl bg-zinc-950 border border-sys-border p-5 sm:p-8 space-y-6 shadow-2xl">
             
             {/* CV Header */}
             <div className="border-b border-sys-border/60 pb-5 space-y-2 text-center sm:text-left sm:flex sm:items-center sm:justify-between">
@@ -221,6 +237,7 @@ export default function ResumeApp() {
           </div>
         )}
       </div>
+      )}
     </div>
   );
 }

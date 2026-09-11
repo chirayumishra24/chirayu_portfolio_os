@@ -94,6 +94,13 @@ export default function Home() {
   useEffect(() => {
     setMounted(true);
 
+    const handleChunkError = (e: ErrorEvent) => {
+      if (e.message && e.message.includes("ChunkLoadError")) {
+        window.location.reload();
+      }
+    };
+    window.addEventListener("error", handleChunkError);
+
     // Get real battery info
     if (typeof window !== "undefined" && typeof navigator !== "undefined") {
       const systemNavigator = navigator as NavigatorWithSystemInfo;
@@ -122,6 +129,8 @@ export default function Home() {
         conn.addEventListener("change", updateConnection);
       }
     }
+
+    return () => window.removeEventListener("error", handleChunkError);
   }, []);
 
   // Sync theme class to document body

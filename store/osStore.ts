@@ -108,7 +108,7 @@ const initialWindows = (): Record<AppId, WindowState> => ({
   projects: { id: "projects", title: "Projects Explorer", isOpen: false, isMinimized: false, isMaximized: false, x: 340, y: 100, width: 850, height: 550, zIndex: 1 },
   skills: { id: "skills", title: "Skills Tree", isOpen: false, isMinimized: false, isMaximized: false, x: 380, y: 140, width: 680, height: 480, zIndex: 1 },
   experience: { id: "experience", title: "Experience git-log", isOpen: false, isMinimized: false, isMaximized: false, x: 350, y: 80, width: 800, height: 520, zIndex: 1 },
-  resume: { id: "resume", title: "Interactive CV", isOpen: false, isMinimized: false, isMaximized: false, x: 360, y: 120, width: 720, height: 600, zIndex: 1 },
+  resume: { id: "resume", title: "Resume Builder & CV", isOpen: false, isMinimized: false, isMaximized: false, x: 320, y: 80, width: 880, height: 620, zIndex: 1 },
   github: { id: "github", title: "GitHub Analytics", isOpen: false, isMinimized: false, isMaximized: false, x: 330, y: 160, width: 780, height: 540, zIndex: 1 },
   terminal: { id: "terminal", title: "xterm Terminal", isOpen: false, isMinimized: false, isMaximized: false, x: 300, y: 50, width: 700, height: 400, zIndex: 1 },
   playground: { id: "playground", title: "JS Playground", isOpen: false, isMinimized: false, isMaximized: false, x: 380, y: 180, width: 900, height: 580, zIndex: 1 },

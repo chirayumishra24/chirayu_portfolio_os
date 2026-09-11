@@ -8,7 +8,7 @@ import {
   User, Folder, Brain, GitBranch, FileText, Code2, 
   Terminal, Play, Mail, Music, Gamepad2, Settings, 
   Volume2, VolumeX, Sun, Clock, Power, ShieldCheck, FolderOpen,
-  LayoutGrid, X, Search, Globe
+  LayoutGrid, X, Search, Globe, Sparkles
 } from "lucide-react";
 import { clsx } from "clsx";
 
@@ -43,7 +43,17 @@ export default function Taskbar() {
     { id: "projects", label: "Projects Explorer", icon: <Folder size={20} />, category: "Work" },
     { id: "skills", label: "Skills Tree", icon: <Brain size={20} />, category: "Profile" },
     { id: "experience", label: "Experience log", icon: <GitBranch size={20} />, category: "Work" },
-    { id: "resume", label: "Interactive CV", icon: <FileText size={20} />, category: "Profile" },
+    { 
+      id: "resume", 
+      label: "Resume Builder", 
+      icon: (
+        <div className="relative flex items-center justify-center">
+          <FileText size={20} />
+          <Sparkles size={9} className="absolute -top-1 -right-1 text-amber-300" />
+        </div>
+      ), 
+      category: "Profile" 
+    },
     { id: "github", label: "GitHub Dashboard", icon: <Code2 size={20} />, category: "Work" },
     { id: "terminal", label: "Terminal", icon: <Terminal size={20} />, category: "Developer" },
     { id: "playground", label: "JS Sandbox", icon: <Play size={20} />, category: "Developer" },
