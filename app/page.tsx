@@ -2,9 +2,9 @@
 
 import React, { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
-import { useOSStore } from "../store/osStore";
+import { AppId, useOSStore } from "../store/osStore";
 import { useSystemSound } from "../hooks/useSystemSound";
-import { ShieldCheck, Wifi, Battery, Command, Sparkles, Briefcase } from "lucide-react";
+import { ShieldCheck, Wifi, Battery, Command, Sparkles, Briefcase, ArrowUpRight } from "lucide-react";
 
 // Desktop components
 import StartupSequence from "../components/desktop/StartupSequence";
@@ -79,7 +79,19 @@ const ACHIEVEMENT_DESCRIPTIONS: Record<string, string> = {
 };
 
 export default function Home() {
-  const { bootState, theme, achievements, commandPaletteOpen, setCommandPaletteOpen, activeWindowId, closeWindow, isPlaying } = useOSStore();
+  const {
+    bootState,
+    hasBooted,
+    setBootState,
+    openWindow,
+    theme,
+    achievements,
+    commandPaletteOpen,
+    setCommandPaletteOpen,
+    activeWindowId,
+    closeWindow,
+    isPlaying,
+  } = useOSStore();
   const { playSound } = useSystemSound();
   const [mounted, setMounted] = useState(false);
   
@@ -90,9 +102,23 @@ export default function Home() {
   const [isCharging, setIsCharging] = useState(false);
   const [networkSpeed, setNetworkSpeed] = useState("100Mbps");
 
-  // Prevent hydration mismatch & fetch system APIs
+  // Prevent hydration mismatch, support deep-links & skip-boot, & fetch system APIs
   useEffect(() => {
     setMounted(true);
+
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      const requestedApp = params.get("app") as AppId | null;
+      const fastMode = params.get("mode") === "fast" || params.get("skipBoot") === "1";
+      const validApps = useOSStore.getState().windows;
+
+      if (requestedApp && requestedApp in validApps) {
+        setBootState("desktop");
+        openWindow(requestedApp);
+      } else if (fastMode || hasBooted) {
+        setBootState("desktop");
+      }
+    }
 
     const handleChunkError = (e: ErrorEvent) => {
       if (e.message && e.message.includes("ChunkLoadError")) {
@@ -131,7 +157,7 @@ export default function Home() {
     }
 
     return () => window.removeEventListener("error", handleChunkError);
-  }, []);
+  }, [hasBooted, openWindow, setBootState]);
 
   // Sync theme class to document body
   useEffect(() => {
@@ -216,6 +242,17 @@ export default function Home() {
             <Briefcase size={11} />
             <span className="hidden min-[360px]:inline">Recruiter</span>
           </button>
+
+          <a
+            href={process.env.NEXT_PUBLIC_BRAND_URL || "https://chirayubrand.vercel.app"}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-sys-border bg-zinc-900/60 text-[10px] font-semibold text-zinc-200 hover:border-sys-accent hover:text-sys-accent transition-colors"
+            title="Open Editorial Personal Branding Page"
+          >
+            <span>Brand View</span>
+            <ArrowUpRight size={11} />
+          </a>
           
           <div className="hidden lg:flex items-center gap-4 text-sys-text-secondary">
             <button onClick={() => { playSound("click"); useOSStore.getState().openWindow("about"); }} className="hover:text-sys-text-primary transition-colors">About</button>

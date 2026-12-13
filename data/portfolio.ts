@@ -180,6 +180,75 @@ const chirayuOS: PortfolioApp[] = [
   { id: "resume", title: "Resume Viewer", trustedContent: true },
 ];`,
   },
+  {
+    file: "skillizee_platform.tsx",
+    name: "SkilliZee EdTech & SAT Hub",
+    language: "typescript",
+    description:
+      "Production EdTech web platforms (skillizee.io & sat.skillizee.io) supporting student skill journeys, mentorship programs, and adaptive SAT diagnostic prep.",
+    problem:
+      "Students and schools need structured, approachable workflows for real-world skill building and SAT practice without confusing navigation or fragmented progress tracking.",
+    role:
+      "Product Associate & Full-Stack contributor — translating product discovery, PRDs, and user flows into shipped Next.js interfaces, QA reviews, and iterative UX improvements.",
+    architecture: [
+      "Next.js & TypeScript web architecture powering skillizee.io and sat.skillizee.io.",
+      "Structured user flows separating student onboarding, program discovery, and practice modules.",
+      "Analytics-backed diagnostic practice and scoring views for SAT prep.",
+    ],
+    outcomes: [
+      "Shipped and iterated on live production portals serving students, educators, and school cohorts.",
+      "Aligned engineering implementation with scoped PRDs, sprint plans, and usability feedback.",
+    ],
+    learnings: [
+      "Clear onboarding and small-step workflows drive higher completion than dense feature menus.",
+      "Tight feedback loops between product discovery, QA, and frontend polish prevent rework.",
+    ],
+    nextSteps: [
+      "Continue refining mobile diagnostics and personalized learning checkpoints.",
+    ],
+    challenges:
+      "Balancing rich educational functionality (assessments, programs, competitions) with clean, distraction-free student journeys.",
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Product Discovery", "PRDs", "QA"],
+    liveUrl: "https://skillizee.io",
+    codeSnippet: `interface LearningJourney {
+  track: "Skillizee" | "SAT Hub";
+  stage: "discover" | "practice" | "review";
+  verifiedFlow: boolean;
+}`,
+  },
+  {
+    file: "realtime_stt_stream.ts",
+    name: "Real-Time Speech-to-Text Backend",
+    language: "typescript",
+    description:
+      "WebSocket-based audio streaming backend built in Node.js to ingest live microphone chunks and coordinate real-time transcription workflows.",
+    problem:
+      "Batch file uploads introduce unacceptable latency for live speech workflows; audio needs to stream continuously with resilient socket lifecycle handling.",
+    role:
+      "Backend Engineering Intern — built the Node.js WebSocket streaming layer, chunk forwarding logic, and transcription pipeline integration.",
+    architecture: [
+      "Node.js WebSocket server managing bidirectional client audio stream connections.",
+      "Chunked audio buffering and forwarding to transcription components with backpressure awareness.",
+      "Structured connection cleanup and error propagation for dropped client sessions.",
+    ],
+    outcomes: [
+      "Delivered end-to-end real-time audio ingestion and streaming transcription handoff.",
+      "Established clean backend API contracts for frontend audio capture clients.",
+    ],
+    learnings: [
+      "Real-time media streams require careful socket state management and explicit disconnect cleanup.",
+    ],
+    nextSteps: [
+      "Add latency telemetry per chunk and automated reconnect recovery.",
+    ],
+    challenges:
+      "Keeping audio frame ordering consistent and preventing memory leaks across long-lived WebSocket connections.",
+    tech: ["Node.js", "WebSockets", "Audio Streaming", "JavaScript", "Backend APIs"],
+    codeSnippet: `socket.on("audio-chunk", async (chunk: Buffer) => {
+  if (!streamSession.isActive) return;
+  await transcriptionPipeline.pushFrame(chunk);
+});`,
+  },
 ];
 
 export const experienceEntries: ExperienceEntry[] = [
@@ -235,7 +304,9 @@ FOCUS:
 - Developer tools, AI-assisted workflows, and interactive portfolio experiences.
 
 PROJECTS:
-- ChirayuOS Portfolio: interactive browser-based portfolio OS with draggable windows, command palette, terminal, resume viewer, contact form, GitHub data, settings, achievements, and themes.
+- ChirayuOS Portfolio: interactive browser-based portfolio OS with draggable windows, command palette, terminal, resume builder, contact form, GitHub explorer, settings, achievements, and themes.
+- SkilliZee EdTech & SAT Hub: production EdTech platforms (skillizee.io & sat.skillizee.io) combining product discovery, PRDs, and Next.js execution.
+- Real-Time Speech-to-Text Backend: Node.js + WebSocket audio streaming and transcription workflow backend.
 
 CONTACT:
 - Email: ${profile.email}

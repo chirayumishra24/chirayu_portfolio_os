@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { PrismaClient } from "@prisma/client";
 import nodemailer from "nodemailer";
+import { checkRateLimit, getClientKey } from "@/lib/rateLimit";
 
 export const dynamic = "force-dynamic";
 
@@ -19,17 +20,29 @@ function escapeHtml(value: string) {
 
 export async function POST(req: Request) {
   try {
-    const { name, email, subject, message } = await req.json();
+    const rate = checkRateLimit(`contact:${getClientKey(req)}`, 5, 300_000);
+    if (!rate.allowed) {
+      return NextResponse.json(
+        { message: `Rate limit reached. Please try again in ${rate.retryAfterSec} seconds.` },
+        { status: 429 }
+      );
+    }
+
+    const { name, email, subject, message, website } = await req.json();
+
+    if (typeof website === "string" && website.trim().length > 0) {
+      return NextResponse.json({ success: true, message: "Message sent successfully" });
+    }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (
-      typeof name !== "string" || !name.trim() ||
-      typeof email !== "string" || !emailRegex.test(email.trim()) ||
-      typeof subject !== "string" || !subject.trim() ||
-      typeof message !== "string" || !message.trim()
+      typeof name !== "string" || !name.trim() || name.trim().length > 120 ||
+      typeof email !== "string" || !emailRegex.test(email.trim()) || email.trim().length > 160 ||
+      typeof subject !== "string" || !subject.trim() || subject.trim().length > 200 ||
+      typeof message !== "string" || !message.trim() || message.trim().length > 4000
     ) {
       return NextResponse.json(
-        { message: "Invalid or missing required fields. Please provide a valid email and non-empty content." },
+        { message: "Invalid or missing required fields. Please provide a valid email and concise content." },
         { status: 400 }
       );
     }

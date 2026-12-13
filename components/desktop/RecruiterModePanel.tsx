@@ -13,36 +13,36 @@ type TargetRole = "fullstack" | "frontend" | "product";
 const ROLE_PRESETS: Record<TargetRole, { title: string; desc: string; icon: React.ReactNode; highlights: string[]; stack: string[] }> = {
   fullstack: {
     title: "Full-Stack Engineer",
-    desc: "End-to-end web architectures, scalable Next.js App Router, Prisma ORM, and REST/GraphQL APIs.",
+    desc: "End-to-end web architectures using Next.js App Router, TypeScript, Node.js, Prisma, and relational/NoSQL databases.",
     icon: <Layers size={12} />,
     highlights: [
-      "Production Next.js 14, Node.js, and TypeScript architectures",
-      "Prisma & relational database modeling with ACID transaction safety",
-      "Real-time state orchestration and high-concurrency API engineering"
+      "Next.js 14, React, TypeScript, and Node.js web applications",
+      "Prisma ORM modeling with PostgreSQL, SQLite, and MongoDB",
+      "WebSocket audio streaming and server route integration"
     ],
     stack: ["Next.js 14", "TypeScript", "Node.js", "Prisma", "PostgreSQL", "Tailwind"]
   },
   frontend: {
-    title: "Frontend Architect",
-    desc: "High-performance interactive interfaces, Three.js 3D web experiences, and micro-animations.",
+    title: "Frontend Engineer",
+    desc: "Interactive web interfaces, Three.js canvas scenes, keyboard-first UX, and mobile-responsive layouts.",
     icon: <Laptop size={12} />,
     highlights: [
-      "Three.js / React Three Fiber interactive 3D WebGL scenes",
-      "Tailwind CSS, Glassmorphism, and responsive mobile-first UI/UX",
-      "Sub-millisecond reactive state management with Zustand"
+      "Interactive OS windowing, command palette, and Three.js wallpapers",
+      "Tailwind CSS responsive patterns with mobile sheet navigation",
+      "Client state orchestration with Zustand and TanStack Query"
     ],
-    stack: ["React 18", "Three.js", "R3F", "Tailwind CSS", "Framer Motion", "GSAP"]
+    stack: ["React 18", "Three.js", "Tailwind CSS", "Framer Motion", "Zustand", "TypeScript"]
   },
   product: {
-    title: "Product Engineer",
-    desc: "Translating ambiguous business vision into verified, shipped, and user-tested software platforms.",
+    title: "Product Associate",
+    desc: "Translating product discovery, PRDs, and usability feedback into scoped engineering deliverables.",
     icon: <Compass size={12} />,
     highlights: [
-      "Shipped 38+ live production deployments across EdTech & SaaS",
-      "Data-driven iteration with integrated analytics and user telemetry",
-      "Rapid prototyping from Figma design systems to production code"
+      "Product roadmapping, PRDs, user flows, and QA review at SkilliZee",
+      "Bridges engineering, UI/UX, and business stakeholders cleanly",
+      "Ships live web portals across EdTech, school sites, and tools"
     ],
-    stack: ["Product Design", "Next.js", "Analytics", "Vercel CI/CD", "SEO/AEO", "Design Systems"]
+    stack: ["Product Discovery", "PRD Writing", "User Flows", "Agile Sprints", "QA", "Next.js"]
   }
 };
 
@@ -197,7 +197,7 @@ export default function RecruiterModePanel() {
             className="flex items-center justify-center gap-1.5 rounded-xl border border-sys-accent/40 bg-sys-accent/15 px-3 py-2 text-sys-accent transition-colors hover:bg-sys-accent/25 active:scale-95"
           >
             <Folder size={13} />
-            38+ Live Apps
+            Live Deployments
           </button>
           <button
             type="button"

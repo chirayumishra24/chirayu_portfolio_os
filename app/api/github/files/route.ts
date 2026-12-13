@@ -10,12 +10,40 @@ interface GitHubContentItem {
   content?: string;
 }
 
+const REPO_NAME_REGEX = /^[a-zA-Z0-9._-]{1,100}$/;
+
+function sanitizeGitHubPath(rawPath: string): string | null {
+  const trimmed = rawPath.trim().replace(/^\/+|\/+$/g, "");
+  if (!trimmed) return "";
+  if (trimmed.includes("..") || /[?#\\\0]/.test(trimmed)) return null;
+  const segments = trimmed.split("/").filter(Boolean);
+  if (segments.some((seg) => seg === "." || seg === "..")) return null;
+  return segments.map((seg) => encodeURIComponent(seg)).join("/");
+}
+
 export async function GET(req: Request) {
   try {
     const { searchParams } = new URL(req.url);
-    const repo = searchParams.get("repo") || "chirayu_portfolio_os";
-    const path = searchParams.get("path") || "";
-    const file = searchParams.get("file"); // If set, fetch raw file content
+    const rawRepo = (searchParams.get("repo") || "chirayu_portfolio_os").trim();
+    if (!REPO_NAME_REGEX.test(rawRepo)) {
+      return NextResponse.json({ error: "Invalid repository name" }, { status: 400 });
+    }
+
+    const rawPath = searchParams.get("path") || "";
+    const rawFile = searchParams.get("file");
+
+    const safePath = sanitizeGitHubPath(rawPath);
+    if (safePath === null) {
+      return NextResponse.json({ error: "Invalid path" }, { status: 400 });
+    }
+
+    const safeFile = rawFile ? sanitizeGitHubPath(rawFile) : null;
+    if (rawFile && (!safeFile || safeFile === "")) {
+      return NextResponse.json({ error: "Invalid file path" }, { status: 400 });
+    }
+
+    const repo = encodeURIComponent(rawRepo);
+    const path = rawPath.trim();
 
     const token = process.env.GITHUB_TOKEN;
     const headers: Record<string, string> = {
@@ -26,9 +54,9 @@ export async function GET(req: Request) {
     if (token) headers["Authorization"] = `Bearer ${token}`;
 
     // Fetch single file content
-    if (file) {
+    if (safeFile) {
       const fileRes = await fetch(
-        `https://api.github.com/repos/chirayumishra24/${repo}/contents/${file}`,
+        `https://api.github.com/repos/chirayumishra24/${repo}/contents/${safeFile}`,
         { headers, next: { revalidate: 600 } }
       );
 
@@ -64,8 +92,11 @@ export async function GET(req: Request) {
     }
 
     // Fetch directory listing
+    const contentsUrl = safePath
+      ? `https://api.github.com/repos/chirayumishra24/${repo}/contents/${safePath}`
+      : `https://api.github.com/repos/chirayumishra24/${repo}/contents`;
     const contentsRes = await fetch(
-      `https://api.github.com/repos/chirayumishra24/${repo}/contents/${path}`,
+      contentsUrl,
       { headers, next: { revalidate: 600 } }
     );
 

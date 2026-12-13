@@ -174,12 +174,12 @@ export default function WindowFrame({ id, children }: WindowFrameProps) {
     };
   }, [isDragging, isResizing, dragOffset, resizeStart, id, updateWindowPosition, updateWindowSize, isMobile, maximizeWindow, playSound]);
 
-  if (!windowState || !windowState.isOpen || windowState.isMinimized) return null;
+  if (!windowState || !windowState.isOpen) return null;
 
   return (
     <>
       {/* Aero Snap Ghost Preview Overlay */}
-      {snapPreview && !isMobile && (
+      {snapPreview && !isMobile && !windowState.isMinimized && (
         <div
           style={{
             position: "fixed",
@@ -197,6 +197,7 @@ export default function WindowFrame({ id, children }: WindowFrameProps) {
         ref={frameRef}
         onClick={() => focusWindow(id)}
       style={{
+        display: windowState.isMinimized ? "none" : "flex",
         position: isMobile ? "fixed" : "absolute",
         left: (windowState.isMaximized || isMobile) ? 0 : windowState.x,
         top: (windowState.isMaximized || isMobile) ? "var(--topbar-height)" : windowState.y,

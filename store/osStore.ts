@@ -64,6 +64,7 @@ interface OSState {
   theme: ThemeName;
   wallpaperStyle: WallpaperStyle;
   bootState: "booting" | "login" | "desktop";
+  hasBooted: boolean;
   soundMuted: boolean;
   soundVolume: number;
   activeWindowId: AppId | null;
@@ -126,6 +127,7 @@ export const useOSStore = create<OSState>()(
       theme: "tokyonight",
       wallpaperStyle: "constellation",
       bootState: "booting",
+      hasBooted: false,
       soundMuted: false,
       soundVolume: 50,
       activeWindowId: "about",
@@ -142,7 +144,11 @@ export const useOSStore = create<OSState>()(
 
       setTheme: (theme) => set({ theme }),
       setWallpaperStyle: (wallpaperStyle) => set({ wallpaperStyle }),
-      setBootState: (bootState) => set({ bootState }),
+      setBootState: (bootState) =>
+        set((state) => ({
+          bootState,
+          hasBooted: bootState === "desktop" ? true : state.hasBooted,
+        })),
       toggleSoundMuted: () => set((state) => ({ soundMuted: !state.soundMuted })),
       setSoundVolume: (soundVolume) => set({ soundVolume }),
       setCommandPaletteOpen: (commandPaletteOpen) => set({ commandPaletteOpen }),
@@ -299,6 +305,8 @@ export const useOSStore = create<OSState>()(
       name: "chirayu-os-preferences",
       partialize: (state) => ({
         theme: state.theme,
+        wallpaperStyle: state.wallpaperStyle,
+        hasBooted: state.hasBooted,
         soundMuted: state.soundMuted,
         soundVolume: state.soundVolume,
         achievements: state.achievements,

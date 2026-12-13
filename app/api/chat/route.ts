@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { aiAssistantContext, profile } from "../../../data/portfolio";
+import { checkRateLimit, getClientKey } from "@/lib/rateLimit";
 
 export const dynamic = "force-dynamic";
 
@@ -17,10 +18,21 @@ ${aiAssistantContext}`;
 
 export async function POST(req: Request) {
   try {
+    const rate = checkRateLimit(`chat:${getClientKey(req)}`, 15, 60_000);
+    if (!rate.allowed) {
+      return NextResponse.json(
+        { reply: `Too many requests. Please wait ${rate.retryAfterSec}s before asking again.` },
+        { status: 429 }
+      );
+    }
+
     const { message } = await req.json();
 
     if (!message || typeof message !== "string" || !message.trim()) {
       return NextResponse.json({ reply: "Please send a valid message." }, { status: 400 });
+    }
+    if (message.trim().length > 1000) {
+      return NextResponse.json({ reply: "Please keep questions under 1,000 characters." }, { status: 400 });
     }
 
     const apiKey = process.env.GROQ_API_KEY;
